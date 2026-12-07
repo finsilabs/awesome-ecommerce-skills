@@ -54,16 +54,18 @@ order_id,date,sku,channel,market,gross_sales,discount,refund,payment_fee,cogs
 
 | Source | Mapping Guidance |
 | --- | --- |
-| **Shopify** | `Order Name` + `Created at` → `order_id`/`date`; line `SKU`, `price × quantity`, line discounts, and allocated merchandise refunds → `sku`/`gross_sales`/`discount`/`refund`; join payment fees and recognized COGS. |
-| **Amazon** | Amazon order ID, purchase date, seller SKU; derive pre-discount merchandise gross using order/item promotion fields; join settlement refund and fee lines by order + SKU. |
-| **Etsy** | Order ID, `Date Paid`, SKU; use pre-discount item totals and join payment account fees and refunds. |
-| **TikTok Shop** | Order ID, `Created Time`, seller SKU; reconcile item prices, seller-funded discounts, returns, and settlement fees. |
-| **WooCommerce** | Order ID, date, SKU; use line subtotal before coupons, allocated coupon/refund totals, and gateway fees. |
+| **Shopify** | `Order Name` + `Created at` → `order_id`/`date`; line `SKU`, `price × quantity`, line discounts, and allocated merchandise refunds → `sku`/`gross_sales`/`discount`/`refund`; allocate order-level payment fees across lines and convert unit cost to total recognized line COGS. |
+| **Amazon** | Amazon order ID, purchase date, seller SKU; derive pre-discount merchandise gross using order/item promotion fields; join or allocate settlement refund and fee lines by order + SKU, and compute total recognized line COGS. |
+| **Etsy** | Order ID, `Date Paid`, SKU; use pre-discount item totals, allocate order-level payment account fees across lines, and compute total recognized line COGS. |
+| **TikTok Shop** | Order ID, `Created Time`, seller SKU; reconcile item prices, seller-funded discounts, returns, settlement fees (allocated if order-level), and total recognized line COGS. |
+| **WooCommerce** | Order ID, date, SKU; use line subtotal before coupons, allocated coupon/refund totals, allocated order-level gateway fees, and total recognized line COGS. |
 
 Accounting constraints:
 - All monetary columns must be **non-negative**, in a **single reporting currency**, rounded to at most 2 decimal places.
 - **Exclude** taxes, shipping charges, shipping refunds, and duties from `gross_sales`.
-- Attribute merchandise refunds to the **order date** for clean cohort comparability, and use **net recognized COGS** for returned units (if a returned item is unrecoverable/damaged, retain its COGS so the loss surfaces explicitly).
+- **Total recognized line COGS (`cogs`):** Because the 10-column contract omits `quantity`, always scale per-unit cost to **total recognized line cost** before exporting: `cogs = unit_cogs × (quantity_sold - restocked_returned_units)`. Retain `unit_cogs` for damaged or non-restockable returned units so unrecovered return losses surface under `NEGATIVE_SKU_GROSS_PROFIT`. *(Example: 3 units sold at `$10` with `$12` unit COGS and 0 returns → `gross_sales = 30.00`, `cogs = 36.00`, `gross_profit = -6.00`.)*
+- **Order-level payment fee allocation (`payment_fee`):** When a payment processor supplies one transaction fee per order, **never** repeat the full order fee on every line item sharing `order_id`. Allocate the order's total fee proportionally across its merchandise lines by each line's share of order `gross_sales - discount` (falling back to `gross_sales`, or equal split if all merchandise amounts are `0`). Round each line share to 2 decimal places and assign any rounding residual to the largest line (deterministic tie-break: first line) so `sum(line.payment_fee)` equals the order's exact transaction fee.
+- Attribute merchandise refunds to the **order date** for clean cohort comparability (or explicitly disclose if the source export only supports refund-date attribution; never mix both).
 
 ### 3. Anchor the two adjacent 7-day windows
 
