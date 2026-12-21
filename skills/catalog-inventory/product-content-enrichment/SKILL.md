@@ -259,6 +259,29 @@ Alt text serves both accessibility and image SEO.
 2. Use an AI tool to generate descriptive alt text for each image
 3. Import back using your platform's bulk tools
 
+### Step 5: Review generated product images before changing the gallery
+
+Use this check when the team generated a new product photo or campaign crop from a catalog image. Treat each edited image as a new asset with its own source and alt text.
+
+1. Record the SKU, variant ID, approved source image, intended placement, and crop before creating a draft.
+2. Open the draft beside the approved source at the actual gallery size. Compare the product shape, color, pack count, printed label, logo, and visible accessories. For packaging variants, verify the label against the SKU even when the shapes are identical.
+3. Mark the draft `reject` if it changes product facts or if the source rights are unclear. Mark it `needs_manual_edit` if a crop hides required details or the text needs manual layout. Recheck a manual edit before approving it.
+4. Save approved assets under a new filename. Bind the new image to the exact variant and use alt text describing what the approved image shows. Retain the previous gallery image so you can restore it if the import maps to the wrong variant.
+
+For example, a crop may preserve the bottle shape but change a one-pack label to a three-pack label. Record the mismatch as a rejection even when the image size and file format pass:
+
+```json
+{
+  "sku": "MUG-12-WHITE",
+  "variant_id": "white-single",
+  "source_file": "mug-white-single-approved.jpg",
+  "draft_file": "mug-white-single-square-v2.jpg",
+  "placement": "product_gallery",
+  "status": "reject",
+  "review_note": "Draft label says three-pack. Approved variant is a single mug."
+}
+```
+
 ## Best Practices
 
 - **Always use human review before publishing AI descriptions** — never auto-publish; track approval rate and use it to iterate on your prompts
