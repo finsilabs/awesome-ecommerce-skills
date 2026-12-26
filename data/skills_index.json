@@ -988,6 +988,20 @@
     "difficulty": "intermediate"
   },
   {
+    "id": "platformdtc-checkout",
+    "path": "skills/headless-modern/platformdtc-checkout",
+    "category": "headless-modern",
+    "name": "Platformdtc Checkout",
+    "description": "Run a live PlatformDTC store over its MCP server: create products and checkout links, embed checkout, and read orders, payouts and fees.",
+    "risk": "unknown",
+    "source": "community",
+    "date_added": "2026-12-27",
+    "platforms": [
+      "platform-agnostic"
+    ],
+    "difficulty": "intermediate"
+  },
+  {
     "id": "pwa-storefront",
     "path": "skills/headless-modern/pwa-storefront",
     "category": "headless-modern",

@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-10-23T04:20:23.558Z",
-  "total": 181,
+  "generatedAt": "2026-12-26T20:12:34.640Z",
+  "total": 182,
   "skills": [
     {
       "id": "accounts-payable-management",
@@ -2485,6 +2485,47 @@
       "path": "skills/headless-modern/medusa-development",
       "platforms": [
         "medusa"
+      ],
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "platformdtc-checkout",
+      "name": "Platformdtc Checkout",
+      "description": "Run a live PlatformDTC store over its MCP server: create products and checkout links, embed checkout, and read orders, payouts and fees.",
+      "category": "headless-modern",
+      "risk": "unknown",
+      "source": "community",
+      "date_added": "2026-12-27",
+      "tags": [
+        "platformdtc",
+        "mcp",
+        "checkout",
+        "payments",
+        "hosted-checkout",
+        "agentic-commerce",
+        "oauth",
+        "webhooks"
+      ],
+      "triggers": [
+        "platformdtc integration",
+        "platformdtc mcp server",
+        "platformdtc checkout link",
+        "sell without a storefront",
+        "agent checkout link",
+        "hosted checkout api"
+      ],
+      "tools": [
+        "claude-code",
+        "cursor",
+        "gemini-cli",
+        "copilot",
+        "codex-cli",
+        "kiro",
+        "opencode"
+      ],
+      "path": "skills/headless-modern/platformdtc-checkout",
+      "platforms": [
+        "platform-agnostic"
       ],
       "difficulty": "intermediate"
     },

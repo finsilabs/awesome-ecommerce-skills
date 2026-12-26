@@ -1,8 +1,8 @@
 # Skill Catalog
 
-> 181 skills across 17 categories
+> 182 skills across 17 categories
 
-*Generated at 2026-10-23T04:20:23.558Z*
+*Generated at 2026-12-26T20:12:34.640Z*
 
 ## Business Operations `business-operations`
 
@@ -92,6 +92,7 @@
 | `composable-commerce` | Architect a modern store using MACH principles — independent microservices, API-first integrations, cloud-native hosting, and headless frontend | advanced | platform-agnostic |
 | `jamstack-storefront` | Build a blazing-fast storefront with Next.js or Astro that pre-renders product pages as static HTML and fetches live data from commerce APIs | intermediate | platform-agnostic |
 | `medusa-development` | Extend the open-source Medusa commerce platform with custom services, event subscribers, and API endpoints for unique business requirements | intermediate | medusa |
+| `platformdtc-checkout` | Run a live PlatformDTC store over its MCP server: create products and checkout links, embed checkout, and read orders, payouts and fees. | intermediate | platform-agnostic |
 | `pwa-storefront` | Turn your store into an installable Progressive Web App with offline product browsing, push notifications, and home screen access for mobile shoppers | intermediate | platform-agnostic |
 | `saleor-development` | Build and extend Saleor's GraphQL-based headless commerce platform with custom apps, webhook handlers, and dashboard UI customizations | intermediate | platform-agnostic |
 | `shopify-hydrogen` | Build a custom Shopify storefront using the Hydrogen React framework with Remix routing and deploy it to Shopify's Oxygen edge hosting | intermediate | platform-agnostic |
