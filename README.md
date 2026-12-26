@@ -1,8 +1,8 @@
 # Awesome E-Commerce Skills
 
-> A curated collection of 181 ready-to-use e-commerce skills that make AI coding assistants dramatically better at building online stores.
+> A curated collection of 182 ready-to-use e-commerce skills that make AI coding assistants dramatically better at building online stores.
 
-![Skills](https://img.shields.io/badge/skills-181-blue) ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg) ![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg) ![Tessl Evaluated](https://img.shields.io/badge/Tessl-evaluated-purple)
+![Skills](https://img.shields.io/badge/skills-182-blue) ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg) ![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg) ![Tessl Evaluated](https://img.shields.io/badge/Tessl-evaluated-purple)
 
 ## What Are Skills?
 
@@ -177,7 +177,7 @@ New to this? Start here. These are the most commonly needed skills for any e-com
 
 ## All Categories
 
-181 skills organized into 17 categories. Click any category to browse its skills.
+182 skills organized into 17 categories. Click any category to browse its skills.
 
 | Category | Skills | Examples |
 |----------|--------|----------|
@@ -186,7 +186,7 @@ New to this? Start here. These are the most commonly needed skills for any e-com
 | [**Customer Crm**](skills/customer-crm/) | 9 | Customer Accounts, Customer Lifetime Value, Customer Segmentation, +6 more |
 | [**Data Analytics**](skills/data-analytics/) | 16 | Ab Testing Ecommerce, Attribution Modeling, Cash Flow Forecasting, +13 more |
 | [**Fulfillment Shipping**](skills/fulfillment-shipping/) | 9 | Dropshipping Integration, Free Shipping Thresholds, International Shipping, +6 more |
-| [**Headless Modern**](skills/headless-modern/) | 8 | Commerce Api Gateway, Commerce Js Integration, Composable Commerce, +5 more |
+| [**Headless Modern**](skills/headless-modern/) | 9 | Commerce Api Gateway, Commerce Js Integration, Composable Commerce, +6 more |
 | [**Infrastructure Performance**](skills/infrastructure-performance/) | 7 | Database Optimization Commerce, Ecommerce Caching, Edge Commerce, +4 more |
 | [**Integrations Apis**](skills/integrations-apis/) | 7 | Analytics Integration, Email Service Integration, Erp Integration, +4 more |
 | [**Marketing Growth**](skills/marketing-growth/) | 36 | Affiliate Program, Applovin Ads Integration, Cart Abandonment Recovery, +33 more |
@@ -218,7 +218,7 @@ See [bundles.json](data/bundles.json) for the full skill lists in each bundle.
 
 ## Browse All Skills
 
-See [CATALOG.md](CATALOG.md) for the complete list of all 181 skills with descriptions, tags, and evaluation scores.
+See [CATALOG.md](CATALOG.md) for the complete list of all 182 skills with descriptions, tags, and evaluation scores.
 
 ## Contributing
 
